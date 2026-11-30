@@ -1,0 +1,7 @@
+mode,scene,ranks,compute_ranks,threads,width,height,spp,scene_seconds,bvh_seconds,phase_seconds,render_seconds,communication_seconds,worker_idle_seconds,dispatcher_wait_seconds,write_seconds,primitives
+seq,demo,1,1,0,7680,4320,1,4e-06,1.2e-06,37.5477,37.4721,0,0,0,0.390633,5
+omp,demo,1,1,4,7680,4320,1,1.19e-06,1.25e-06,10.1147,10.0557,0,0,0,0.431657,5
+static,demo,2,2,2,7680,4320,1,8.4e-07,7.8e-07,10.2993,10.2516,0.548013,9.37e-06,0,0.37514,5
+hybrid,demo,3,2,2,7680,4320,1,6.8e-07,7.3e-07,10.0911,10.0632,0.0247297,0.00593574,10.0494,0.365162,5
+static,demo,4,4,2,7680,4320,1,1.39e-06,1.19e-06,5.97887,5.92248,1.50431,6.77e-06,0,0.360501,5
+hybrid,demo,5,4,2,7680,4320,1,1.06e-06,8e-07,5.37441,5.35965,0.0256246,0.00332101,5.33197,0.387329,5

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+EXE="$ROOT/build/raytracer"
+OUT="$ROOT/results/images"
+DATA_DIR="$ROOT/results/benchmarks"
+GRAPH_DIR="$ROOT/results/graphs"
+mkdir -p "$OUT"
+CSV="$DATA_DIR/strong_8k_current.csv"
+mkdir -p "$DATA_DIR" "$GRAPH_DIR"
+echo 'mode,scene,ranks,compute_ranks,threads,width,height,spp,scene_seconds,bvh_seconds,phase_seconds,render_seconds,communication_seconds,worker_idle_seconds,dispatcher_wait_seconds,write_seconds,primitives' > "$CSV"
+"$EXE" --mode seq --scene demo --width 7680 --height 4320 --spp 1 --output "$OUT/strong8k_seq.ppm" --csv "$CSV" --metrics "$DATA_DIR/strong8k_seq_rank_metrics.csv"
+"$EXE" --mode omp --scene demo --width 7680 --height 4320 --spp 1 --threads 4 --output "$OUT/strong8k_omp.ppm" --csv "$CSV" --metrics "$DATA_DIR/strong8k_omp_rank_metrics.csv"
+mpiexec --allow-run-as-root -n 2 "$EXE" --mode static --scene demo --width 7680 --height 4320 --spp 1 --threads 2 --output "$OUT/strong8k_static2.ppm" --csv "$CSV" --metrics "$DATA_DIR/strong8k_static2_rank_metrics.csv"
+mpiexec --allow-run-as-root -n 3 "$EXE" --mode hybrid --scene demo --width 7680 --height 4320 --spp 1 --threads 2 --tile 128 --output "$OUT/strong8k_hybrid3.ppm" --csv "$CSV" --metrics "$DATA_DIR/strong8k_hybrid3_rank_metrics.csv"
+mpiexec --allow-run-as-root -n 4 "$EXE" --mode static --scene demo --width 7680 --height 4320 --spp 1 --threads 2 --output "$OUT/strong8k_static4.ppm" --csv "$CSV" --metrics "$DATA_DIR/strong8k_static4_rank_metrics.csv"
+mpiexec --allow-run-as-root -n 5 "$EXE" --mode hybrid --scene demo --width 7680 --height 4320 --spp 1 --threads 2 --tile 128 --output "$OUT/strong8k_hybrid5.ppm" --csv "$CSV" --metrics "$DATA_DIR/strong8k_hybrid5_rank_metrics.csv"
+python3 "$ROOT/scripts/analyze_experiments.py" "$CSV" "$DATA_DIR/weak_scaling_current.csv" "$GRAPH_DIR" "$DATA_DIR"

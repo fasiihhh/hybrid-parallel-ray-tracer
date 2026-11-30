@@ -1,0 +1,41 @@
+# CMake and compiled output
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+install_manifest.txt
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+.DS_Store
+Thumbs.db
+
+# Generated renders, temporary reports and archives
+*.ppm
+*.pfm
+*.tmp
+*.bak
+*.zip
+results/tmp/
+results/review/

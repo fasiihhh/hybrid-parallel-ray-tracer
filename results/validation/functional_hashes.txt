@@ -1,0 +1,13 @@
+Final functional image verification
+===================================
+
+Configuration: demo scene, 160x90, spp=1.
+
+SHA-256 (sequential, OpenMP, static MPI and hybrid MPI):
+3c82c9cb0541c7350e90abea6a058a2ea5bcd0d991fc08b75bc2f67a5a82e049
+
+Configuration: hybrid MPI, 8 ranks, 64x32 image, tile=64 (more workers than tiles).
+SHA-256: d39b2c624ed0ab0004f86f18c72393fc523102bbc421a4d0cd4c0e3fee93df8d
+
+The second hash is retained as the recorded termination/output check for the
+more-workers-than-tiles case; it is a different image configuration.

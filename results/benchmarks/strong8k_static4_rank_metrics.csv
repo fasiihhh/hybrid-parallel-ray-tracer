@@ -1,0 +1,5 @@
+rank,render_seconds,communication_seconds,worker_idle_seconds,dispatcher_wait_seconds
+0,4.37139,1.50431,0,0
+1,5.62857,0.00486456,6.77e-06,0
+2,5.92248,0.00497878,6.49e-06,0
+3,4.70749,0.00498243,6.44e-06,0

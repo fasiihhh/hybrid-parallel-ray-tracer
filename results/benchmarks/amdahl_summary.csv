@@ -1,0 +1,5 @@
+mode,estimated_serial_fraction,compute_resources,measured_speedup,predicted_speedup
+static,0.035762,4,3.645656,3.612439
+static,0.035762,8,6.280066,6.398302
+hybrid,0.022866,4,3.720873,3.743223
+hybrid,0.022866,8,6.986385,6.896186
